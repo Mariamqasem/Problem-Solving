@@ -1,0 +1,32 @@
+#include <iostream>
+using namespace std;
+int add(int a, int b) { return a + b; }
+int subtract(int a, int b) { return a - b; }
+int multiply(int a, int b) { return a * b; }
+int modulus(int a, int b) { return a % b; }
+int square(int n) { return n * n; }
+int cube(int n) { return n  n  n; }
+void encryptArray(int arr[], int size) {
+    for(int i = 0; i < size; i++) {
+        int x = arr[i];
+        x = square(x);       
+        x = add(x, 3);       
+        x = multiply(x, 2);  
+        x = modulus(x, 10);  
+        x = cube(x);
+        arr[i] = x;
+    }
+}
+
+int main() {
+    int arr[5] = {1, 2, 3, 4, 5};
+
+    encryptArray(arr, 5);
+
+    cout << "Encrypted array: ";
+    for (int x : arr) {
+        cout << x << " ";
+    }
+
+    return 0;
+}
